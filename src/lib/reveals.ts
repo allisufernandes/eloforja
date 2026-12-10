@@ -45,8 +45,15 @@ export function fitText(el: HTMLElement) {
     if (natural > 0) el.style.fontSize = `${(PROBE * available) / natural}px`;
   };
   fit();
+  // Refaz a medida quando a fonte da palavra terminar de carregar (as métricas mudam).
+  const font = getComputedStyle(el);
+  document.fonts?.load(`${font.fontWeight} 100px ${font.fontFamily}`).then(fit).catch(() => {});
   document.fonts?.ready.then(fit);
+  document.fonts?.addEventListener('loadingdone', fit);
   const ro = new ResizeObserver(fit);
   ro.observe(parent);
-  return () => ro.disconnect();
+  return () => {
+    ro.disconnect();
+    document.fonts?.removeEventListener('loadingdone', fit);
+  };
 }

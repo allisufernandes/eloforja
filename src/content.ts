@@ -86,7 +86,6 @@ export type Front = {
   short: string;
   summary: string;
   services: string[];
-  note?: string;
 };
 
 export const fronts: Front[] = [
@@ -123,7 +122,6 @@ export const fronts: Front[] = [
       'Indicadores de desempenho',
       'Preparação para a auditoria de certificação',
     ],
-    note: 'A ELO Forja não emite certificados: fazemos a mentoria que prepara sua empresa. A certificação é concedida por um organismo certificador independente, escolhido pela empresa.',
   },
   {
     id: 'digital',
@@ -146,7 +144,6 @@ export const iso = {
   eyebrow: 'Mentoria para certificação ISO',
   title: ['Sua empresa pronta', 'para a certificação.'],
   lead: 'Conduzimos uma mentoria que prepara processos, documentação e pessoas para que a sua empresa conquiste a certificação ISO.',
-  disclaimer: 'A ELO Forja não emite certificados. A certificação é concedida por um organismo certificador independente, escolhido pela empresa. O nosso papel é deixar a sua empresa pronta para essa auditoria.',
   action: 'Falar sobre a mentoria ISO',
   norms: [
     { icon: 'badge' as IconName, code: 'ISO 9001', name: 'Qualidade', body: 'Processos padronizados, foco no cliente e melhoria contínua.' },

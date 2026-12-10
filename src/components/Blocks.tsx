@@ -55,7 +55,6 @@ export function FrontCard({ f, i, dark = true, expanded = false }: { f: Front; i
         ))}
         {!expanded && f.services.length > 4 && <li className="fcard__more">+ {f.services.length - 4} serviços</li>}
       </ul>
-      {expanded && f.note && <p className="fcard__note">{f.note}</p>}
       {!expanded && (
         <Link to={`/servicos#${f.id}`} className="fcard__link">
           Ver detalhes <Arrow />

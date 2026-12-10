@@ -14,11 +14,7 @@ export function IsoMentoring() {
             <p className="eyebrow" data-reveal><span className="dot" />{iso.eyebrow}</p>
             <Lines id="iso-title" lines={iso.title} accentLast className="h2" />
             <p className="lead" data-reveal style={{ ['--i' as string]: 2 }}>{iso.lead}</p>
-            <div className="iso__note" data-reveal style={{ ['--i' as string]: 3 }}>
-              <Icon name="shield" size={20} />
-              <p>{iso.disclaimer}</p>
-            </div>
-            <Link to="/contato" className="btn btn--ink btn--lg" data-reveal style={{ ['--i' as string]: 4 }}>
+            <Link to="/contato" className="btn btn--ink btn--lg" data-reveal style={{ ['--i' as string]: 3 }}>
               {iso.action}
               <Arrow />
             </Link>
