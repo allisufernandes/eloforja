@@ -2,6 +2,7 @@ import { useEffect, useState } from 'react';
 import { Link, NavLink, useLocation } from 'react-router-dom';
 import { cta, nav } from '../content';
 import { onFrame } from '../lib/scroll-engine';
+import { Arrow } from './LeadForm';
 import { Logo } from './Mark';
 
 export function Nav() {
@@ -56,8 +57,8 @@ export function Nav() {
           {nav.map((n, i) => (
             <li key={n.to} style={{ ['--i' as string]: i }}>
               <NavLink to={n.to} end={n.to === '/'}>
-                <span className="mono">0{i + 1}</span>
                 {n.label}
+                <Arrow />
               </NavLink>
             </li>
           ))}

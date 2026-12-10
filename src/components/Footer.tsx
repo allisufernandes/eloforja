@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
 import { brand, contact, footer, nav } from '../content';
 import { fitText } from '../lib/reveals';
+import { InstagramIcon, MailIcon, WhatsAppIcon } from './Icon';
 import { Logo } from './Mark';
 
 const year = new Date().getFullYear();
@@ -17,6 +18,10 @@ export function Footer() {
             <Logo light />
             <p>{footer.blurb}</p>
             <p className="footer__iso">{footer.isoNote}</p>
+            <div className="footer__social">
+              <a href={contact.instagram} target="_blank" rel="noopener" aria-label="Instagram"><InstagramIcon /></a>
+              <a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noopener" aria-label="WhatsApp"><WhatsAppIcon /></a>
+            </div>
           </div>
           <div>
             <p className="eyebrow eyebrow--dim">Navegação</p>
@@ -30,9 +35,9 @@ export function Footer() {
           <div>
             <p className="eyebrow eyebrow--dim">Fale com a gente</p>
             <ul className="footer__list">
-              <li><a href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noopener">WhatsApp {contact.whatsappLabel}</a></li>
-              <li><a href={`mailto:${contact.email}`}>{contact.email}</a></li>
-              <li><a href={contact.instagram} target="_blank" rel="noopener">Instagram {contact.instagramHandle}</a></li>
+              <li><a className="footer__ch" href={`https://wa.me/${contact.whatsapp}`} target="_blank" rel="noopener" aria-label={`WhatsApp ${contact.whatsappLabel}`}><WhatsAppIcon className="footer__ico" />{contact.whatsappLabel}</a></li>
+              <li><a className="footer__ch" href={`mailto:${contact.email}`} aria-label={`E-mail ${contact.email}`}><MailIcon className="footer__ico" />{contact.email}</a></li>
+              <li><a className="footer__ch" href={contact.instagram} target="_blank" rel="noopener" aria-label={`Instagram ${contact.instagramHandle}`}><InstagramIcon className="footer__ico" />{contact.instagramHandle}</a></li>
               {contact.linkedin && <li><a href={contact.linkedin} target="_blank" rel="noopener">LinkedIn</a></li>}
             </ul>
           </div>

@@ -2,6 +2,7 @@ import { useEffect } from 'react';
 import { useLocation } from 'react-router-dom';
 import { PageHero } from '../components/Blocks';
 import { LeadForm } from '../components/LeadForm';
+import { Icon } from '../components/Icon';
 import { ImageSlot } from '../components/ImageSlot';
 import { Reveals } from '../components/Reveal';
 import { cta, diagnostic, images } from '../content';
@@ -24,7 +25,7 @@ export default function Diagnostico() {
         <div className="wrap deliv__grid">
           {diagnostic.deliverables.map((d, i) => (
             <div key={d.k} className="deliv__item" data-reveal style={{ ['--i' as string]: i }}>
-              <span className="mono">0{i + 1}</span>
+              <span className="ichip"><Icon name={d.icon} /></span>
               <h3>{d.k}</h3>
               <p>{d.v}</p>
             </div>

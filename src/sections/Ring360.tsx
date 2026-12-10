@@ -1,5 +1,6 @@
 import { useEffect, useRef } from 'react';
 import { Link } from 'react-router-dom';
+import { Icon } from '../components/Icon';
 import { Arrow } from '../components/LeadForm';
 import { cta, diagnostic } from '../content';
 import { drive } from '../lib/scroll-engine';
@@ -146,7 +147,7 @@ export function Ring360({ showCta = true, id }: { showCta?: boolean; id?: string
             </div>
             {steps.map((st, i) => (
               <span key={st.title} className={`r360__q r360__q--${i} mono`} aria-hidden="true">
-                <b>0{i + 1}</b> {st.title}
+                <Icon name={st.icon} size={14} stroke={2} /> {st.title}
               </span>
             ))}
           </div>

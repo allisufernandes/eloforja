@@ -1,6 +1,8 @@
 // Todo o texto do site mora aqui. Itens marcados com PENDENTE dependem de informação do cliente
 // (ver "Pendências do cliente" no briefing) e precisam ser trocados antes de publicar.
 
+import type { IconName } from './components/Icon';
+
 export const brand = {
   name: 'ELO Forja',
   slogan: ['Conectamos pessoas.', 'Desenvolvemos talentos.', 'Geramos resultados.'],
@@ -57,11 +59,11 @@ export const home = {
     eyebrow: 'Por que a ELO Forja',
     title: ['A gente não entrega', 'só o diagnóstico.'],
     items: [
-      { k: 'Além do diagnóstico', v: 'Saímos do relatório e entramos na rotina: atuamos na implementação das soluções junto com o seu time.' },
-      { k: 'Resultado medido', v: 'Cada ação vira indicador. O avanço é acompanhado e revisado, não presumido.' },
-      { k: 'Pessoas e processos juntos', v: 'Gestão de pessoas, sistemas de gestão e ferramentas digitais pensados como um só projeto.' },
-      { k: 'Feito para PMEs', v: 'Soluções do tamanho da sua empresa, sem a burocracia de uma consultoria de grande porte.' },
-      { k: 'Atuação nacional', v: 'Atendemos empresas em todo o Brasil, presencialmente ou a distância.' },
+      { icon: 'route' as IconName, k: 'Além do diagnóstico', v: 'Saímos do relatório e entramos na rotina: atuamos na implementação das soluções junto com o seu time.' },
+      { icon: 'chart' as IconName, k: 'Resultado medido', v: 'Cada ação vira indicador. O avanço é acompanhado e revisado, não presumido.' },
+      { icon: 'link' as IconName, k: 'Pessoas e processos juntos', v: 'Gestão de pessoas, sistemas de gestão e ferramentas digitais pensados como um só projeto.' },
+      { icon: 'building' as IconName, k: 'Feito para PMEs', v: 'Soluções do tamanho da sua empresa, sem a burocracia de uma consultoria de grande porte.' },
+      { icon: 'pin' as IconName, k: 'Atuação nacional', v: 'Atendemos empresas em todo o Brasil, presencialmente ou a distância.' },
     ],
   },
   gallery: {
@@ -78,6 +80,7 @@ export const home = {
 
 export type Front = {
   id: string;
+  icon: IconName;
   index: string;
   title: string;
   short: string;
@@ -89,6 +92,7 @@ export type Front = {
 export const fronts: Front[] = [
   {
     id: 'pessoas',
+    icon: 'users',
     index: '01',
     title: 'Gestão de Pessoas',
     short: 'Gente preparada para crescer com a empresa.',
@@ -105,23 +109,25 @@ export const fronts: Front[] = [
   },
   {
     id: 'sgi',
+    icon: 'shield',
     index: '02',
     title: 'SGI — Sistema de Gestão Integrado',
-    short: 'Processos organizados e prontos para a certificação.',
-    summary: 'Implantamos e integramos as normas de qualidade, meio ambiente e saúde e segurança, com processos e indicadores que funcionam no dia a dia.',
+    short: 'Processos organizados e mentoria para a certificação ISO.',
+    summary: 'Organizamos processos e indicadores e conduzimos uma mentoria para que a sua empresa implante as normas de qualidade, meio ambiente e saúde e segurança e conquiste a certificação.',
     services: [
-      'Implantação da ISO 9001 (qualidade)',
-      'Implantação da ISO 14001 (meio ambiente)',
-      'Implantação da ISO 45001 (saúde e segurança)',
+      'Mentoria para a ISO 9001 (qualidade)',
+      'Mentoria para a ISO 14001 (meio ambiente)',
+      'Mentoria para a ISO 45001 (saúde e segurança)',
       'Auditorias internas',
       'Organização de processos',
       'Indicadores de desempenho',
-      'Preparação para certificação',
+      'Preparação para a auditoria de certificação',
     ],
-    note: 'A ELO Forja prepara sua empresa para as certificações ISO. A certificação é concedida por um organismo certificador independente, escolhido pela empresa.',
+    note: 'A ELO Forja não emite certificados: fazemos a mentoria que prepara sua empresa. A certificação é concedida por um organismo certificador independente, escolhido pela empresa.',
   },
   {
     id: 'digital',
+    icon: 'monitor',
     index: '03',
     title: 'Plataformas Digitais',
     short: 'Tecnologia que sustenta a gestão.',
@@ -134,6 +140,30 @@ export const fronts: Front[] = [
   },
 ];
 
+// Mentoria ISO: a ELO Forja NÃO tem nem emite ISOs. Ela conduz a empresa até a certificação.
+// PENDENTE: validar com os sócios as etapas da mentoria.
+export const iso = {
+  eyebrow: 'Mentoria para certificação ISO',
+  title: ['Sua empresa pronta', 'para a certificação.'],
+  lead: 'Conduzimos uma mentoria que prepara processos, documentação e pessoas para que a sua empresa conquiste a certificação ISO.',
+  disclaimer: 'A ELO Forja não emite certificados. A certificação é concedida por um organismo certificador independente, escolhido pela empresa. O nosso papel é deixar a sua empresa pronta para essa auditoria.',
+  action: 'Falar sobre a mentoria ISO',
+  norms: [
+    { icon: 'badge' as IconName, code: 'ISO 9001', name: 'Qualidade', body: 'Processos padronizados, foco no cliente e melhoria contínua.' },
+    { icon: 'leaf' as IconName, code: 'ISO 14001', name: 'Meio ambiente', body: 'Controle de impactos ambientais e atendimento à legislação.' },
+    { icon: 'hardhat' as IconName, code: 'ISO 45001', name: 'Saúde e segurança', body: 'Prevenção de riscos e um ambiente de trabalho mais seguro.' },
+  ],
+  stepsTitle: 'Como funciona a mentoria',
+  steps: [
+    { icon: 'searchCheck' as IconName, title: 'Diagnóstico de aderência', body: 'Comparamos a rotina da empresa com os requisitos da norma.' },
+    { icon: 'map' as IconName, title: 'Plano de implantação', body: 'Prioridades, responsáveis e prazos definidos com o seu time.' },
+    { icon: 'file' as IconName, title: 'Processos e documentação', body: 'Estruturamos procedimentos, registros e indicadores.' },
+    { icon: 'graduation' as IconName, title: 'Capacitação', body: 'Preparamos líderes e equipes para viver o sistema no dia a dia.' },
+    { icon: 'clipboard' as IconName, title: 'Auditoria interna', body: 'Testamos o sistema e corrigimos o que for preciso.' },
+    { icon: 'award' as IconName, title: 'Rumo à certificação', body: 'Acompanhamos a empresa até a auditoria do organismo certificador.' },
+  ],
+};
+
 export const diagnostic = {
   eyebrow: 'Diagnóstico 360°',
   title: ['Uma volta completa', 'pela sua empresa.'],
@@ -141,16 +171,16 @@ export const diagnostic = {
   duration: '3 a 4 semanas',
   // PENDENTE: validar com os sócios a ordem e o nome de cada etapa.
   steps: [
-    { deg: 90, title: 'Clima organizacional', body: 'Ouvimos as pessoas: como está o ambiente, a comunicação e o engajamento do time.' },
-    { deg: 180, title: 'RH', body: 'Olhamos as práticas de pessoas: contratação, cargos, avaliação e desenvolvimento.' },
-    { deg: 270, title: 'Processos', body: 'Mapeamos como o trabalho acontece de fato, onde trava e o que pode ser medido.' },
-    { deg: 360, title: 'Plano de ação', body: 'Você recebe as oportunidades de melhoria priorizadas, com próximos passos claros.' },
+    { icon: 'chat' as IconName, deg: 90, title: 'Clima organizacional', body: 'Ouvimos as pessoas: como está o ambiente, a comunicação e o engajamento do time.' },
+    { icon: 'users' as IconName, deg: 180, title: 'RH', body: 'Olhamos as práticas de pessoas: contratação, cargos, avaliação e desenvolvimento.' },
+    { icon: 'flow' as IconName, deg: 270, title: 'Processos', body: 'Mapeamos como o trabalho acontece de fato, onde trava e o que pode ser medido.' },
+    { icon: 'clipboard' as IconName, deg: 360, title: 'Plano de ação', body: 'Você recebe as oportunidades de melhoria priorizadas, com próximos passos claros.' },
   ],
   deliverables: [
-    { k: 'O que analisamos', v: 'Clima organizacional, rotinas de RH e processos empresariais.' },
-    { k: 'Quanto tempo leva', v: 'De três a quatro semanas, conforme o porte e a estrutura da empresa.' },
-    { k: 'O que você recebe', v: 'Um plano de ação com as oportunidades de melhoria e as prioridades.' },
-    { k: 'E depois?', v: 'Se fizer sentido, seguimos juntos na implementação e no acompanhamento por indicadores.' },
+    { icon: 'search' as IconName, k: 'O que analisamos', v: 'Clima organizacional, rotinas de RH e processos empresariais.' },
+    { icon: 'clock' as IconName, k: 'Quanto tempo leva', v: 'De três a quatro semanas, conforme o porte e a estrutura da empresa.' },
+    { icon: 'clipboard' as IconName, k: 'O que você recebe', v: 'Um plano de ação com as oportunidades de melhoria e as prioridades.' },
+    { icon: 'trend' as IconName, k: 'E depois?', v: 'Se fizer sentido, seguimos juntos na implementação e no acompanhamento por indicadores.' },
   ],
   formTitle: 'Agende seu Diagnóstico 360°',
   formLead: 'Conte um pouco sobre a sua empresa. Retornamos para combinar os próximos passos.',
@@ -175,9 +205,9 @@ export const about = {
     lines: brand.slogan,
   },
   values: [
-    { k: 'Elo', v: 'Conectar pessoas, áreas e objetivos em torno do mesmo resultado.' },
-    { k: 'Forja', v: 'Desenvolver talentos com prática, método e acompanhamento.' },
-    { k: 'Resultado', v: 'Medir o que muda e ajustar o caminho com base em indicadores.' },
+    { icon: 'link' as IconName, k: 'Elo', v: 'Conectar pessoas, áreas e objetivos em torno do mesmo resultado.' },
+    { icon: 'flame' as IconName, k: 'Forja', v: 'Desenvolver talentos com prática, método e acompanhamento.' },
+    { icon: 'target' as IconName, k: 'Resultado', v: 'Medir o que muda e ajustar o caminho com base em indicadores.' },
   ],
 };
 
@@ -202,7 +232,7 @@ export const contactPage = {
 
 export const footer = {
   blurb: 'Consultoria em gestão de pessoas, sistemas de gestão integrados e plataformas digitais para pequenas e médias empresas.',
-  isoNote: 'A ELO Forja prepara empresas para certificações ISO e não é organismo certificador.',
+  isoNote: 'A ELO Forja faz mentoria para empresas conquistarem certificações ISO e não é organismo certificador.',
 };
 
 export const cookies = {

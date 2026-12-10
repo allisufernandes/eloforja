@@ -1,4 +1,5 @@
 import { CtaBand, PageHero } from '../components/Blocks';
+import { Icon } from '../components/Icon';
 import { ImageSlot } from '../components/ImageSlot';
 import { Lines, Reveals } from '../components/Reveal';
 import { about, images } from '../content';
@@ -49,7 +50,7 @@ export default function Sobre() {
           <div className="values">
             {about.values.map((v, i) => (
               <div key={v.k} className="value" data-reveal style={{ ['--i' as string]: i }}>
-                <span className="mono">0{i + 1}</span>
+                <span className="ichip ichip--dark"><Icon name={v.icon} /></span>
                 <h3>{v.k}</h3>
                 <p>{v.v}</p>
               </div>

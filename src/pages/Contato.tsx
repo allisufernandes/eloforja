@@ -1,13 +1,14 @@
 import { PageHero } from '../components/Blocks';
 import { Arrow, LeadForm } from '../components/LeadForm';
+import { InstagramIcon, MailIcon, WhatsAppIcon } from '../components/Icon';
 import { Reveals } from '../components/Reveal';
 import { contact, contactPage } from '../content';
 
 export default function Contato() {
   const channels = [
-    { k: 'WhatsApp', v: contact.whatsappLabel, href: `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(contact.whatsappMessage)}` },
-    { k: 'E-mail', v: contact.email, href: `mailto:${contact.email}` },
-    { k: 'Instagram', v: contact.instagramHandle, href: contact.instagram },
+    { ico: <WhatsAppIcon className="channel__ico" />, k: 'WhatsApp', v: contact.whatsappLabel, href: `https://wa.me/${contact.whatsapp}?text=${encodeURIComponent(contact.whatsappMessage)}` },
+    { ico: <MailIcon className="channel__ico" />, k: 'E-mail', v: contact.email, href: `mailto:${contact.email}` },
+    { ico: <InstagramIcon className="channel__ico" />, k: 'Instagram', v: contact.instagramHandle, href: contact.instagram },
   ];
   return (
     <Reveals as="main">
@@ -18,7 +19,7 @@ export default function Contato() {
             {channels.map((c, i) => (
               <li key={c.k} data-reveal style={{ ['--i' as string]: i }}>
                 <a href={c.href} target={c.href.startsWith('http') ? '_blank' : undefined} rel="noopener" className="channel">
-                  <span className="mono">{c.k}</span>
+                  <span className="mono channel__k">{c.ico}{c.k}</span>
                   <span className="channel__v">{c.v}</span>
                   <Arrow />
                 </a>

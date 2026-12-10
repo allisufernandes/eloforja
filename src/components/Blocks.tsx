@@ -1,5 +1,6 @@
 import { Link } from 'react-router-dom';
 import { cta, type Front } from '../content';
+import { Icon } from './Icon';
 import { Arrow } from './LeadForm';
 import { Mark } from './Mark';
 import { Lines } from './Reveal';
@@ -39,20 +40,12 @@ export function CtaBand() {
   );
 }
 
-const ICONS: Record<string, string> = {
-  pessoas: 'M12 9a4 4 0 1 0 8 0 4 4 0 0 0-8 0M6 27c1.5-5 5.5-8 10-8s8.5 3 10 8',
-  sgi: 'M6 8h20M6 16h14M6 24h8M23 20l3 3 5-6',
-  digital: 'M5 7h22v15H5zM11 27h10M16 22v5M10 17l4-4 3 3 5-5',
-};
-
 export function FrontCard({ f, i, dark = true, expanded = false }: { f: Front; i: number; dark?: boolean; expanded?: boolean }) {
   return (
     <article className={`fcard ${dark ? 'fcard--dark' : ''}`} data-reveal style={{ ['--i' as string]: i }}>
       <div className="fcard__top">
-        <svg className="fcard__icon" viewBox="0 0 32 32" aria-hidden="true">
-          <path d={ICONS[f.id]} fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" />
-        </svg>
-        <span className="mono fcard__idx">{f.index}</span>
+        <span className="ichip"><Icon name={f.icon} /></span>
+        <span className="mono fcard__tag">Frente de atuação</span>
       </div>
       <h3>{f.title}</h3>
       <p className="fcard__short">{expanded ? f.summary : f.short}</p>

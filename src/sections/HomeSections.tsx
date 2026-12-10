@@ -2,6 +2,7 @@ import { useEffect, useRef } from 'react';
 import { FrontCard } from '../components/Blocks';
 import { Arrow } from '../components/LeadForm';
 import { Lines } from '../components/Reveal';
+import { Icon } from '../components/Icon';
 import { ImageSlot } from '../components/ImageSlot';
 import { contact, fronts, home, images } from '../content';
 import { fitText } from '../lib/reveals';
@@ -23,7 +24,7 @@ export function Fronts() {
           ))}
         </div>
         <p className="fronts__iso mono" data-reveal>
-          <span className="dot" /> Preparamos sua empresa para as ISOs 9001, 14001 e 45001 · não somos organismo certificador
+          <span className="dot" /> Mentoria para as ISOs 9001, 14001 e 45001 · não somos organismo certificador
         </p>
       </div>
     </section>
@@ -43,7 +44,7 @@ export function Differentials() {
         <ol className="diff__list">
           {d.items.map((it, i) => (
             <li key={it.k} className="diff__item" data-reveal style={{ ['--i' as string]: i % 2 }}>
-              <span className="mono diff__n">0{i + 1}</span>
+              <span className="ichip diff__n"><Icon name={it.icon} /></span>
               <h4>{it.k}</h4>
               <p>{it.v}</p>
             </li>

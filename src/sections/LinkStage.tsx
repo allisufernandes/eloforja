@@ -4,7 +4,7 @@ import { RingDefs } from '../components/Mark';
 import { MARK } from '../lib/mark-geo';
 import { Arrow } from '../components/LeadForm';
 import { brand, cta, home } from '../content';
-import { drive } from '../lib/scroll-engine';
+import { drive, prefersReduced } from '../lib/scroll-engine';
 import { clamp, easeInOutCubic, easeOutCubic, lerp, range, smoothstep } from '../lib/scroll-math';
 
 /*
@@ -12,7 +12,8 @@ import { clamp, easeInOutCubic, easeOutCubic, lerp, range, smoothstep } from '..
  * Quatro pontos soltos (Pessoas, Processos, Tecnologia, Resultados) se aproximam, viram o símbolo
  * da ELO Forja, o losango se desenha, o fundo escurece e a frase de impacto entra.
  *
- * 0.00–0.08  pausa: slogan, pontos espalhados ligados por uma rede tracejada
+ * 0.00–0.08  pausa: vídeo do escritório ao fundo, slogan, pontos espalhados ligados por uma rede tracejada
+ * 0.03–0.20  o vídeo some num fade para o branco (o papel do site), abrindo espaço para o símbolo
  * 0.06–0.42  os pontos viajam até as posições do símbolo (com atraso entre eles)
  * 0.08–0.32  o texto de abertura sobe e some
  * 0.36–0.62  o losango se desenha: metade escura, depois a vermelha
@@ -30,7 +31,14 @@ const BEATS = {
   ink: [0.52, 0.64],
   impact: [0.6, 0.86],
   hint: [0, 0.05],
+  video: [0.03, 0.2],
 } as const;
+
+// Vídeo de fundo: corte paisagem (desktop) e retrato (celular), em public/media/.
+const VIDEO = {
+  d: { src: 'media/hero-d.mp4', poster: 'media/hero-d.jpg' },
+  m: { src: 'media/hero-m.mp4', poster: 'media/hero-m.jpg' },
+};
 
 // Posição inicial de cada ponto, em frações da área livre (desktop: metade direita; celular: parte de baixo).
 const START_D = [
@@ -69,6 +77,28 @@ export function LinkStage() {
     const links = s.querySelector<HTMLElement>('.ls__links')!;
     const hint = s.querySelector<HTMLElement>('.ls__hint')!;
     const hud = s.querySelector<HTMLElement>('.ls__hud')!;
+    const videoWrap = s.querySelector<HTMLElement>('.ls__video')!;
+    const video = s.querySelector<HTMLVideoElement>('video')!;
+    const reduced = prefersReduced();
+    let cut: 'd' | 'm' | '' = '';
+    let videoOn = true;
+
+    // Escolhe o corte pelo formato da tela e só toca quando está visível.
+    const pickCut = () => {
+      const next = window.innerWidth < 860 || window.innerHeight > window.innerWidth ? 'm' : 'd';
+      if (next === cut) return;
+      cut = next;
+      video.poster = VIDEO[next].poster;
+      video.src = VIDEO[next].src;
+      video.load();
+      if (!reduced && videoOn) video.play().catch(() => {});
+    };
+    const setVideo = (on: boolean) => {
+      if (on === videoOn) return;
+      videoOn = on;
+      if (on && !reduced) video.play().catch(() => {});
+      else video.pause();
+    };
 
     let W = 0;
     let H = 0;
@@ -85,6 +115,7 @@ export function LinkStage() {
       markBox.style.width = markBox.style.height = `${geo.S}px`;
       markBox.style.transform = `translate3d(${geo.cx - geo.S / 2}px, ${geo.cy - geo.S / 2}px, 0)`;
       net.setAttribute('viewBox', `0 0 ${W} ${H}`);
+      pickCut();
     };
 
     const render = (p: number) => {
@@ -120,6 +151,11 @@ export function LinkStage() {
       const order = [0, 2, 3, 1];
       netPath.setAttribute('d', order.map((k, j) => `${j ? 'L' : 'M'}${pts[k][0].toFixed(1)} ${pts[k][1].toFixed(1)}`).join(' ') + ' Z');
       net.style.opacity = String(1 - range(p, ...BEATS.net));
+
+      // Vídeo: fade para o branco.
+      const v = 1 - smoothstep(range(p, ...BEATS.video));
+      videoWrap.style.opacity = String(v);
+      setVideo(v > 0.001);
 
       // Texto de abertura.
       const out = easeOutCubic(range(p, ...BEATS.copyOut));
@@ -176,12 +212,26 @@ export function LinkStage() {
     layout();
     render(0);
     const stop = drive(s, render);
-    return stop;
+    // Fora da tela (rolou para baixo do palco), pausa.
+    const io = new IntersectionObserver(([e]) => {
+      if (!e.isIntersecting) video.pause();
+      else if (videoOn && !reduced) video.play().catch(() => {});
+    });
+    io.observe(s);
+    return () => {
+      stop();
+      io.disconnect();
+      video.pause();
+    };
   }, []);
 
   return (
     <section ref={stage} className="ls" aria-label="ELO Forja: conectamos pessoas, desenvolvemos talentos, geramos resultados">
       <div className="ls__pin">
+        <div className="ls__video" aria-hidden="true">
+          <video muted playsInline loop autoPlay preload="auto" disablePictureInPicture />
+          <div className="ls__veil" />
+        </div>
         <svg className="ls__net" aria-hidden="true" preserveAspectRatio="none">
           <path fill="none" />
         </svg>
